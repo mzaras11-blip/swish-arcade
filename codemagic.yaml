@@ -125,3 +125,16 @@ workflows:
           python3 asc_check2.py
     artifacts:
       - asc-check2.json
+
+  asc-check3:
+    name: ASC Review Check v3 (read-only, items)
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    integrations:
+      app_store_connect: swish-asc-key
+    scripts:
+      - name: Run read-only ASC review check v3
+        script: |
+          python3 asc_check3.py
+    artifacts:
+      - asc-check3.json
