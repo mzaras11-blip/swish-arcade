@@ -98,3 +98,17 @@ workflows:
           zip -r SWISH-unsigned.ipa Payload
     artifacts:
       - SWISH-unsigned.ipa
+
+  asc-check:
+    name: ASC Review Check (read-only)
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    integrations:
+      # Same ASC API key integration the ios-workflow publishes with.
+      app_store_connect: swish-asc-key
+    scripts:
+      - name: Run read-only ASC review check
+        script: |
+          python3 asc_check.py
+    artifacts:
+      - asc-check.json
